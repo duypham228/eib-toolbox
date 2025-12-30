@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Excel File</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f7f7f7; }
+        .container { max-width: 1100px; margin: 32px auto; background: #fff; padding: 24px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        h1 { margin-top: 0; }
+        .messages { margin: 12px 0; color: #2c3e50; }
+        form { margin-bottom: 18px; }
+        input[type="file"] { display: inline-block; }
+        input[type="submit"] { padding: 8px 14px; margin-left: 8px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 18px; }
+        th, td { border: 1px solid #e1e4e8; padding: 8px 10px; text-align: left; }
+        th { background: #f0f6fb; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Upload Excel File to Setup SQL Database</h1>
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="messages">
+            <ul>
+            {% for message in messages %}
+              <li>{{ message }}</li>
+            {% endfor %}
+            </ul>
+            </div>
+          {% endif %}
+        {% endwith %}
+        <form method="post" enctype="multipart/form-data">
+            <input type="file" name="file" accept=".xls,.xlsx">
+            <input type="submit" value="Upload">
+        </form>
+
+        <!-- Database preview removed to improve page load performance -->
+
+        <p style="margin-top:18px;"><a href="/cluster_sections">Go to Cluster Sections</a> | <a href="/search_section">Search Section</a></p>
+    </div>
+</body>
+</html>
